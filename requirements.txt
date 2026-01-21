@@ -1,0 +1,4 @@
+openai>=1.40.0
+python-dotenv>=1.0.1
+sounddevice>=0.4.6
+numpy>=1.26.0
