@@ -61,6 +61,8 @@ class RealtimeTranscriberApp:
         headers = [
             "Authorization: Bearer " + self.cfg.openai_api_key,
         ]
+        if getattr(self.cfg, "extra_headers", None):
+            headers += self.cfg.extra_headers
 
         self.ws = websocket.WebSocketApp(
             self.cfg.ws_url,
@@ -121,14 +123,14 @@ class RealtimeTranscriberApp:
                 continue
 
             self._last_capture_time = frame.t_capture
-
-            # input_audio_buffer.append accepts base64 audio bytes :contentReference[oaicite:3]{index=3}
             b64 = base64.b64encode(frame.pcm16_bytes).decode("ascii")
             evt = {"type": "input_audio_buffer.append", "audio": b64}
+
             try:
                 self.ws.send(json.dumps(evt))
             except Exception:
-                # socket may be closing
+                # 关键：别静默退出，让系统进入一致的“停止态”
+                self.shutdown()
                 return
 
     def _on_message(self, ws: websocket.WebSocketApp, message: str) -> None:
@@ -175,9 +177,13 @@ class RealtimeTranscriberApp:
     def _on_error(self, ws: websocket.WebSocketApp, error: Exception) -> None:
         print("\nWebSocket error:", error)
 
-    def _on_close(self, ws: websocket.WebSocketApp, code, msg) -> None:
+    def _on_close(self, ws, code, msg) -> None:
         print("\nDisconnected.", code, msg)
-        self.shutdown()
+        self._stop.set()
+        try:
+            self.mic.stop()
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":

@@ -31,6 +31,8 @@ class LiveConsoleRenderer:
             st = self._items.get(item_id) or ItemState()
             st.speaker = speaker
             self._items[item_id] = st
+            if self._active_item_id == item_id:
+                self._render_live_locked(item_id)
 
     def on_delta(self, item_id: str, delta: str) -> None:
         if not delta:

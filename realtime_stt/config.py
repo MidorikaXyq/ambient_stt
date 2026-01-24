@@ -6,6 +6,8 @@ load_dotenv()
 
 @dataclass(frozen=True)
 class Config:
+    extra_headers = None
+
     openai_api_key: str
 
     # Realtime transcription 会话：通常使用 intent=transcription，然后 session.update 里指定 session.type=transcription
