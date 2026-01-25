@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ambient-stt"
+version = "0.1.0"
+description = "Ambient realtime STT utilities"
+requires-python = ">=3.10"
+dependencies = [
+  "websocket-client>=1.6",
+  "sounddevice>=0.4",
+  "numpy>=1.23",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

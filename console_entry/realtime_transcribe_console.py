@@ -6,9 +6,9 @@ from typing import Any, Dict, Optional
 
 import websocket  # websocket-client
 
-from config import load_config
-from audio_capture import MicrophoneStreamer, AudioFrame
-from console_render import LiveConsoleRenderer
+from ambient_stt.config import load_config
+from ambient_stt.audio_capture import MicrophoneStreamer, AudioFrame
+from ambient_stt.console_render import LiveConsoleRenderer
 
 
 def make_session_update(cfg) -> Dict[str, Any]:

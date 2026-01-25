@@ -9,9 +9,8 @@ from typing import Any, Dict, Optional, AsyncIterator
 
 import websocket  # websocket-client
 
-# 复用你现有的实现（路径按 ambient_stt 项目内实际位置调整）
-from config import load_config, Config
-from audio_capture import MicrophoneStreamer, AudioFrame
+from .config import load_config, Config
+from .audio_capture import MicrophoneStreamer, AudioFrame
 
 
 def make_session_update(cfg: Config) -> Dict[str, Any]:
